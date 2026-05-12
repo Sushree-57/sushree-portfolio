@@ -15,7 +15,7 @@ function ProjectCards(props) {
         </Card.Text>
         {/* if it has demo link*/}
 
-        {props.demo && props.demoLink && (
+        {/* {props.demo && props.demoLink && (
           <Button
             variant="primary"
             href={props.demoLink}
@@ -25,16 +25,16 @@ function ProjectCards(props) {
             <CgWebsite /> &nbsp;
             {"Demo"}
           </Button>
-        )}
+        )} */}
         {"\n"}
         {"\n"}
         {/* if it has github link */}
-        {props.gitHub && props.gitHubLink && (
+        {/* {props.gitHub && props.gitHubLink && (
           <Button variant="primary" href={props.gitHubLink} target="_blank">
           <BsGithub /> &nbsp;
           {"GitHub"}
         </Button>
-        )}
+        )} */}
       </Card.Body>
     </Card>
   );

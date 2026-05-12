@@ -1,5 +1,6 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import homeLogo from "../../Assets/home-main.svg";
 import Particle from "../Particle";
 import Home2 from "./Home2";
@@ -25,16 +26,25 @@ function Home() {
                 <strong className="main-name"> Sushree Sasmita Sa</strong>
               </h1>
 
-              <div style={{ padding: 50, textAlign: "left" }}>
+              <div style={{ padding: "20px 45px", textAlign: "left" }}>
                 <Type />
+              </div>
+
+              <div style={{ padding: "20px 45px", textAlign: "left" }} className="home-cta-buttons">
+                <Link to="/project" className="home-btn" style={{ marginRight: "20px", textDecoration: "none" }}>
+                  View Projects
+                </Link>
+                <a href="#about" className="home-btn-outline" style={{ textDecoration: "none" }}>
+                  Know Me More
+                </a>
               </div>
             </Col>
 
-            <Col md={5} style={{ paddingBottom: 20 }}>
+            <Col md={5} style={{ paddingBottom: 20, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <img
                 src={homeLogo}
                 alt="home pic"
-                className="img-fluid"
+                className="img-fluid home-img"
                 style={{ maxHeight: "450px" }}
               />
             </Col>

@@ -3,56 +3,57 @@ import { Col, Row } from "react-bootstrap";
 import {
   DiJavascript1,
   DiReact,
-  DiPython,
-  DiGit,
-  DiJava,
-  DiCss3 
+  DiCss3,
+  DiGit
 } from "react-icons/di";
 import { 
   FaHtml5,
-  FaBootstrap,
-  FaPhp 
+  FaBootstrap
 } from "react-icons/fa";
 import { 
-  SiSpring,
-  SiSpringboot
- } from "react-icons/si";
+  SiAngular,
+  SiTypescript,
+  SiTailwindcss
+} from "react-icons/si";
 
 function Techstack() {
   return (
     <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
       <Col xs={4} md={2} className="tech-icons">
-        <FaHtml5 />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiCss3 />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiJavascript1 />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <FaBootstrap />
+        <SiAngular />
+        <p className="tech-name">Angular</p>
       </Col>
       <Col xs={4} md={2} className="tech-icons">
         <DiReact />
+        <p className="tech-name">React JS</p>
+      </Col>
+      <Col xs={4} md={2} className="tech-icons">
+        <DiJavascript1 />
+        <p className="tech-name">JavaScript</p>
+      </Col>
+      <Col xs={4} md={2} className="tech-icons">
+        <FaHtml5 />
+        <p className="tech-name">HTML5</p>
+      </Col>
+      <Col xs={4} md={2} className="tech-icons">
+        <DiCss3 />
+        <p className="tech-name">CSS3</p>
+      </Col>
+      <Col xs={4} md={2} className="tech-icons">
+        <SiTypescript />
+        <p className="tech-name">TypeScript</p>
+      </Col>
+      <Col xs={4} md={2} className="tech-icons">
+        <SiTailwindcss />
+        <p className="tech-name">Tailwind CSS</p>
+      </Col>
+      <Col xs={4} md={2} className="tech-icons">
+        <FaBootstrap />
+        <p className="tech-name">Bootstrap</p>
       </Col>
       <Col xs={4} md={2} className="tech-icons">
         <DiGit />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <FaPhp />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiJava />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiSpring />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiSpringboot />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiPython />
+        <p className="tech-name">Git</p>
       </Col>
     </Row>
   );

@@ -19,33 +19,22 @@ function Home2() {
               LET ME <span className="purple"> INTRODUCE </span> MYSELF
             </h1>
             <p className="home-about-body">
-              I fell in love with programming and I have at least learnt
-              something, I think… 🤷‍♂️
+              I am a passionate <b className="purple">Frontend Developer</b> dedicated to building immersive, visually stunning, and highly responsive web experiences. 💻
               <br />
-              <br />I am fluent in classics like
+              <br />
+              My core areas of expertise include modern technologies like:
               <i>
-                <b className="purple"> C, Java, Javascript and PHP. </b>
+                <b className="purple"> Angular, HTML5, CSS3, Javascript, and React.js. </b>
               </i>
               <br />
               <br />
-              My field of Interest's are building new &nbsp;
+              My primary field of interest is designing and developing state-of-the-art
               <i>
-                <b className="purple">Web Designing and Web App </b> 
+                <b className="purple"> Web Applications, No-Code Platforms, and Interactive Analytics Dashboards.</b>
               </i>
               <br />
               <br />
-              Whenever possible, I also apply my passion for developing products
-              with <b className="purple">Node.js</b> and
-              <i>
-                <b className="purple">
-                  {" "}
-                  Modern Javascript Library and Frameworks
-                </b>
-              </i>
-              &nbsp; like
-              <i>
-                <b className="purple"> React.js and Next.js</b>
-              </i>
+              I love combining high-performance code with sophisticated animations to deliver exceptional, pixel-perfect user experiences that feel intuitive and alive.
             </p>
           </Col>
           <Col md={4} className="myAvtar">
