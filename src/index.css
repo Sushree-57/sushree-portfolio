@@ -1,8 +1,71 @@
-@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap");
+:root {
+  /* Luxury Editorial Palette: Matte Obsidian + Warm Ivory + Champagne Gold */
+  --bg-canvas: #0b0b0e;
+  --bg-surface: #121218;
+  --bg-surface-2: #191922;
+  --glass-bg: rgba(255, 255, 255, 0.038);
+  --glass-bg-hover: rgba(255, 255, 255, 0.068);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(229, 195, 145, 0.45);
+
+  /* High-Contrast Accessible Typography Colors */
+  --text-primary: #f5f3ef;
+  --text-secondary: #c6c3bc;
+  --text-muted: #9a958b;
+
+  /* Cohesive Warm Editorial Accents */
+  --accent-gold: #e5c391;
+  --accent-gold-bright: #f2dec0;
+  --accent-rose: #e3a7b4;
+  --accent-amber: #d4a373;
+  --accent-emerald: #6ee7b7;
+
+  /* Compatibility aliases */
+  --accent-lilac: var(--accent-gold);
+  --accent-violet: #b6915c;
+  --accent-cyan: var(--accent-gold-bright);
+  --accent-blush: var(--accent-rose);
+
+  /* Typography */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+}
+
 body {
   margin: 0;
-  font-family: "Raleway", serif !important;
+  font-family: var(--font-body) !important;
+  color: var(--text-primary) !important;
+  background-color: var(--bg-canvas) !important;
+  background-image:
+    radial-gradient(ellipse 75% 48% at 15% -4%, rgba(229, 195, 145, 0.1), transparent 58%),
+    radial-gradient(ellipse 65% 45% at 88% 10%, rgba(227, 167, 180, 0.08), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(229, 195, 145, 0.06), transparent 60%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: linear-gradient(to left, rgb(27 20 41), rgb(20 15 35));
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent-gold);
+}
+
+a:hover {
+  color: var(--accent-gold-bright);
+}
+
+::selection {
+  background: rgba(229, 195, 145, 0.3);
+  color: #ffffff;
 }
