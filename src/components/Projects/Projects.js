@@ -1,97 +1,185 @@
-import React from "react";
+import React, { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import ProjectCard from "./ProjectCards";
-import Particle from "../Particle";
-import neuspatial from "../../Assets/Projects/neuspatial.png";
-import onedashboard from "../../Assets/Projects/onedashboard.png";
-import project1 from "../../Assets/Projects/project1.jpg";
-import project2 from "../../Assets/Projects/project2.jpg";
-import project3 from "../../Assets/Projects/project3.jpg";
-import project4 from "../../Assets/Projects/project4.jpg";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { FEATURED_PROJECTS, ARCHIVE_PROJECTS } from "../../data/portfolioData";
+
+const FILTERS = ["All", "GIS & SaaS", "Analytics", "Web"];
 
 function Projects() {
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  const filteredFeatured =
+    activeFilter === "All"
+      ? FEATURED_PROJECTS
+      : FEATURED_PROJECTS.filter((p) => p.category === activeFilter);
+
+  const filteredArchive =
+    activeFilter === "All"
+      ? ARCHIVE_PROJECTS
+      : ARCHIVE_PROJECTS.filter((p) => p.category === activeFilter);
+
   return (
-    <Container fluid className="project-section">
-      <Particle />
+    <section className="page-section projects-editorial-page">
       <Container>
-        <h1 className="project-heading">
-          My Recent <strong className="purple">Works </strong>
-        </h1>
-        <p style={{ color: "white" }}>
-          Here are a few projects I've worked on recently.
-        </p>
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={neuspatial}
-              gitHub={true}
-              demo={true}
-              title="NeuSpatial – No-Code GIS Platform"
-              description="A cutting-edge, enterprise-ready No-Code Geographic Information System (GIS) platform built with React, Mapbox, and Deck.gl. It enables non-technical users to upload geospatial datasets, design stunning visual layers, perform advanced spatial queries, and publish interactive maps instantly."
-              gitHubLink="https://github.com/Sushree-57/neuspatial-gis"
-              demoLink="https://neuspatial-gis.demo/"
-            />
-          </Col>
+        <div className="page-intro-header">
+          <span className="section-eyebrow">Selected Works</span>
+          <h1 className="page-display-title">
+            Projects &amp; <span className="serif-accent">Case Studies</span>
+          </h1>
+          <p className="page-lead-text">
+            Production GIS platforms, interactive analytics dashboards, and responsive business websites crafted with clean frontend engineering.
+          </p>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={onedashboard}
-              gitHub={true}
-              demo={true}
-              title="One Dashboard – Interactive Analytics Platform"
-              description="An advanced analytics dashboard platform featuring drag-and-drop widget customization, real-time telemetry streaming, and highly dynamic chart visualizations. Engineered with Angular, RxJS, and D3.js to enable seamless data intelligence and fast decision-making."
-              gitHubLink="https://github.com/Sushree-57/one-dashboard"
-              demoLink="https://one-dashboard.analytics/"
-            />
-          </Col>
+          <div className="filter-pill-bar" role="tablist" aria-label="Filter projects">
+            {FILTERS.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === filter}
+                className={`filter-pill-btn ${activeFilter === filter ? "is-active" : ""}`}
+                onClick={() => setActiveFilter(filter)}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+        </div>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={project1}
-              gitHub={false}
-              demo={true}
-              title="Construction and Infrastructure Management System"
-              description="Led PHP development for 'Construction and Infrastructure' project, implementing robust solutions for streamlined management and communication within the construction sector. Leveraged PHP expertise to design and deploy efficient features enhancing project coordination and resource allocation."
-              demoLink="https://wivpl.com/"
-            />
-          </Col>
+        {/* Featured Resume Projects */}
+        {filteredFeatured.length > 0 && (
+          <div className="showcase-stack mt-5">
+            {filteredFeatured.map((project, idx) => (
+              <article
+                key={project.id}
+                className={`showcase-card ${idx % 2 === 1 ? "is-reversed" : ""}`}
+              >
+                <div className="showcase-media">
+                  <div className="showcase-media-inner">
+                    <img src={project.imgPath} alt={project.title} />
+                  </div>
+                  <span className="showcase-index-badge">{project.index}</span>
+                </div>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={project2}
-              gitHub={false}
-              demo={true}
-              title="Aquaculture And Its Global Relevance"
-              description='Developed a web application titled "Aquaculture And Its Global Relevance" using PHP and Bootstrap, aimed at raising awareness about the significance of aquaculture on a global scale. The web application successfully achieved its goal of educating users about the importance of aquaculture on a global scale.'
-              demoLink="https://arjunlime.com/"
-            />
-          </Col>
+                <div className="showcase-content">
+                  <div className="showcase-meta">
+                    <span className="category-pill">{project.category}</span>
+                    <span className="showcase-subtitle">{project.subtitle}</span>
+                  </div>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={project3}
-              gitHub={true}
-              demo={true}
-              title="LIBRARY MANAGEMENT SYSTEM"
-              description="A front-end library management system built with HTML, CSS, and JavaScript provides a user-friendly interface for managing library resources efficiently. It facilitates tasks such as searching for books, enhancing the overall library experience for both librarians and users."
-              gitHubLink="https://github.com/Sushree-57/lms"
-              demoLink="https://sushree-57.github.io/lms/"              
-            />
-          </Col>
+                  <h2 className="showcase-title">{project.title}</h2>
+                  <p className="showcase-desc">{project.summary}</p>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={project4}
-              gitHub={false}
-              demo={false}
-              title="Image Classification using Convolutional Neural Networks (CNN)"
-              description="The image classification system demonstrated high accuracy and efficiency in classifying images across diverse categories, showcasing the effectiveness of CNN-based approaches in real-world applications. The project contributed to advancing the adoption of deep learning techniques."
-              gitHubLink="/"
-            />
-          </Col>
-        </Row>
+                  <ul className="showcase-bullets">
+                    {project.highlights.map((bullet, i) => (
+                      <li key={i}>{bullet}</li>
+                    ))}
+                  </ul>
+
+                  <div className="tech-chip-row">
+                    {project.tech.map((tech) => (
+                      <span key={tech} className="tech-chip">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="showcase-footer-actions">
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-editorial-sm"
+                      >
+                        Live Preview <FiArrowUpRight />
+                      </a>
+                    ) : (
+                      <span className="production-badge">Featured Resume Project</span>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-inline-subtle"
+                      >
+                        <FiGithub /> Source
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {/* Earlier Academic & Web Projects */}
+        {filteredArchive.length > 0 && (
+          <div className="editorial-subsection">
+            <div className="section-header-row">
+              <div>
+                <span className="section-eyebrow">Archive</span>
+                <h2 className="section-title">
+                  More <span className="serif-accent">Explorations</span>
+                </h2>
+              </div>
+            </div>
+
+            <Row className="gy-4">
+              {filteredArchive.map((project) => (
+                <Col md={6} lg={6} key={project.id}>
+                  <article className="archive-project-card">
+                    <div className="archive-media">
+                      <img src={project.imgPath} alt={project.title} />
+                    </div>
+                    <div className="archive-body">
+                      <div className="showcase-meta mb-2">
+                        <span className="category-pill category-pill-muted">
+                          {project.category}
+                        </span>
+                        <span className="showcase-subtitle">{project.subtitle}</span>
+                      </div>
+                      <h3 className="archive-title">{project.title}</h3>
+                      <p className="archive-desc">{project.summary}</p>
+                      <div className="tech-chip-row mb-3">
+                        {project.tech.map((tech) => (
+                          <span key={tech} className="tech-chip tech-chip-subtle">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="archive-links mt-auto">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="link-inline-subtle"
+                          >
+                            Live Site <FiArrowUpRight />
+                          </a>
+                        )}
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="link-inline-subtle"
+                          >
+                            <FiGithub /> GitHub
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                </Col>
+              ))}
+            </Row>
+          </div>
+        )}
       </Container>
-    </Container>
+    </section>
   );
 }
 
